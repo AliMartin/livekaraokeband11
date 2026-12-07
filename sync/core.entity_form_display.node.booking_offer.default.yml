@@ -1,0 +1,151 @@
+uuid: 0876c78b-3e3d-4c1e-9c86-ff82330fbe1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.booking_offer.body
+    - field.field.node.booking_offer.field_offer_benefit
+    - field.field.node.booking_offer.field_offer_combination
+    - field.field.node.booking_offer.field_offer_eligibility
+    - field.field.node.booking_offer.field_offer_event_from
+    - field.field.node.booking_offer.field_offer_event_until
+    - field.field.node.booking_offer.field_offer_example
+    - field.field.node.booking_offer.field_offer_from
+    - field.field.node.booking_offer.field_offer_priority
+    - field.field.node.booking_offer.field_offer_teaser
+    - field.field.node.booking_offer.field_offer_terms
+    - field.field.node.booking_offer.field_offer_until
+    - node.type.booking_offer
+  module:
+    - field_layout
+    - layout_discovery
+    - path
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: node.booking_offer.default
+targetEntityType: node
+bundle: booking_offer
+mode: default
+content:
+  body:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_benefit:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_combination:
+    type: string_textarea
+    weight: 16
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_eligibility:
+    type: string_textarea
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_event_from:
+    type: datetime_default
+    weight: 13
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_event_until:
+    type: datetime_default
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_example:
+    type: text_textarea
+    weight: 18
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_from:
+    type: datetime_default
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_priority:
+    type: number
+    weight: 19
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_teaser:
+    type: string_textarea
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_terms:
+    type: text_textarea
+    weight: 17
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_offer_until:
+    type: datetime_default
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 30
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  promote: true
+  publish_on: true
+  sticky: true
+  unpublish_on: true

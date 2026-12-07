@@ -1,0 +1,11 @@
+uuid: dfe1316d-3d75-43ea-87a2-c48d2948d9df
+langcode: en
+status: true
+dependencies: {  }
+name: 'Booking offer'
+type: booking_offer
+description: 'Approved editorial offers. Publication dates use Europe/London, inclusive. Event eligibility is separate. This does not change quotation pricing.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

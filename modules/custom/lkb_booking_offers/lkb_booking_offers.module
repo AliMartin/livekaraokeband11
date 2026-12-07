@@ -1,0 +1,129 @@
+<?php
+
+/**
+ * @file
+ * Editorial display only; this module does not calculate quotation prices.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+use Drupal\lkb_booking_offers\OfferWindow;
+
+function lkb_booking_offers_views_data_alter(array &$data): void {
+  $data['node_field_data']['lkb_offer_window'] = [
+    'title' => t('Current booking offer publication window'),
+    'filter' => ['id' => 'lkb_offer_window'],
+  ];
+}
+
+function lkb_booking_offers_theme(): array {
+  return [
+    'lkb_offer' => ['variables' => ['offer' => NULL, 'teaser' => FALSE]],
+  ];
+}
+
+function lkb_booking_offers_node_view_alter(array &$build, NodeInterface $node, $display): void {
+  if ($node->bundle() !== 'booking_offer') {
+    return;
+  }
+  $teaser = $display->getMode() === 'offer_teaser';
+  $fields = [];
+  foreach (['field_offer_benefit', 'field_offer_teaser', 'body', 'field_offer_eligibility', 'field_offer_combination', 'field_offer_terms', 'field_offer_example'] as $name) {
+    $fields[$name] = $node->get($name)->view(['label' => 'hidden']);
+    unset($build[$name]);
+  }
+  // Only approved display fields appear; publication metadata stays editorial.
+  foreach (array_keys($build) as $name) {
+    if (!str_starts_with((string) $name, '#')) {
+      unset($build[$name]);
+    }
+  }
+  unset($build['links']);
+  $build['offer'] = [
+    '#theme' => 'lkb_offer',
+    '#offer' => ['title' => $node->label(), 'fields' => $fields, 'dates' => lkb_booking_offers_event_dates($node)],
+    '#teaser' => $teaser,
+  ];
+  $build['#attached']['library'][] = 'lkb_booking_offers/offers';
+}
+
+function lkb_booking_offers_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  if ($node->bundle() === 'booking_offer' && $op === 'view' && !$account->hasPermission('administer nodes')) {
+    $active = OfferWindow::includes($node->get('field_offer_from')->value, $node->get('field_offer_until')->value, OfferWindow::today(\Drupal::time()->getRequestTime()));
+    return ($active ? AccessResult::neutral() : AccessResult::forbidden())
+      ->cachePerPermissions()->addCacheableDependency($node)->setCacheMaxAge(0);
+  }
+  return AccessResult::neutral();
+}
+
+function lkb_booking_offers_page_attachments(array &$attachments): void {
+  $route = \Drupal::routeMatch()->getRouteName();
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (\Drupal::service('path.matcher')->isFrontPage() || $route === 'view.booking_offers.page_1' || ($node instanceof NodeInterface && $node->bundle() === 'booking_offer')) {
+    // Drupal's anonymous page cache does not honour render-array max-age.
+    // Bypass page caching on these routes so calendar transitions need no cron.
+    \Drupal::service('page_cache_kill_switch')->trigger();
+    $attachments['#cache']['max-age'] = 0;
+    $attachments['#attached']['library'][] = 'lkb_booking_offers/offers';
+
+  }
+}
+
+function lkb_booking_offers_metatags_alter(array &$metatags, array &$context): void {
+  if (\Drupal::routeMatch()->getRouteName() === 'view.booking_offers.page_1') {
+    $metatags['title'] = 'Seasonal Offers & Midweek Savings | The Live Karaoke Band';
+    $metatags['description'] = 'Seasonal booking offers from The Live Karaoke Band. Enquire for a personalised quotation including all applicable offers.';
+  }
+}
+
+function lkb_booking_offers_preprocess_node(array &$variables): void {
+  if ($variables['node']->bundle() === 'booking_offer') {
+    $variables['label'] = FALSE;
+  }
+}
+
+function lkb_booking_offers_preprocess_page(array &$variables): void {
+  if (\Drupal::routeMatch()->getRouteName() === 'view.booking_offers.page_1') {
+    // Reuse the same wallpaper block without changing its front-page visibility.
+    if ($wallpaper = \Drupal\block\Entity\Block::load('lkb11_videowallpaper')) {
+      $variables['page']['video_wallpaper'] = $wallpaper->getPlugin()->build();
+    }
+  }
+}
+
+function lkb_booking_offers_block_view_alter(array &$build, $block): void {
+  if ($block->getPluginId() === 'views_block:booking_offers-block_1') {
+    $build['#cache']['max-age'] = 0;
+  }
+}
+
+function lkb_booking_offers_form_node_booking_offer_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $form['#validate'][] = 'lkb_booking_offers_validate_dates';
+}
+
+function lkb_booking_offers_form_node_booking_offer_edit_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $form['#validate'][] = 'lkb_booking_offers_validate_dates';
+}
+
+function lkb_booking_offers_validate_dates(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $node = $form_state->getFormObject()->getEntity();
+  foreach ([['field_offer_from', 'field_offer_until'], ['field_offer_event_from', 'field_offer_event_until']] as [$from, $until]) {
+    if ($node->get($from)->value && $node->get($until)->value && $node->get($from)->value > $node->get($until)->value) {
+      $form_state->setErrorByName($until, t('The end date must be on or after the start date.'));
+    }
+  }
+}
+
+/**
+ * Compact event date caption, independent of promotional publication dates.
+ */
+function lkb_booking_offers_event_dates(NodeInterface $node): string {
+  $from = $node->get('field_offer_event_from')->value;
+  $until = $node->get('field_offer_event_until')->value;
+  if (!$from && !$until) {
+    return '';
+  }
+  $format = static fn(string $date): string => (new \DateTimeImmutable($date))->format('j M Y');
+  return ($from ? $format($from) : '') . ($from && $until ? ' – ' : '') . ($until ? $format($until) : '');
+}

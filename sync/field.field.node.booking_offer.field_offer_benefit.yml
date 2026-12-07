@@ -1,0 +1,19 @@
+uuid: b6fe6848-5892-4011-90c0-e6dd2ab4b31b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_benefit
+    - node.type.booking_offer
+id: node.booking_offer.field_offer_benefit
+field_name: field_offer_benefit
+entity_type: node
+bundle: booking_offer
+label: 'Headline benefit'
+description: 'Marketing display only, e.g. SAVE 20%.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

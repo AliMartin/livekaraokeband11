@@ -1,0 +1,19 @@
+uuid: 9175c496-2f32-4548-8eae-f36b84cd32d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_eligibility
+    - node.type.booking_offer
+id: node.booking_offer.field_offer_eligibility
+field_name: field_offer_eligibility
+entity_type: node
+bundle: booking_offer
+label: 'Key eligibility and exclusions'
+description: 'Include event dates, weekdays, timings, eligible packages, new-booking definition and material exclusions. Always visible on both listings.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

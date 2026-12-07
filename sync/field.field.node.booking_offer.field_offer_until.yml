@@ -1,0 +1,21 @@
+uuid: 87c288c9-44fa-43f8-8943-89a29b2c2704
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_until
+    - node.type.booking_offer
+  module:
+    - datetime
+id: node.booking_offer.field_offer_until
+field_name: field_offer_until
+entity_type: node
+bundle: booking_offer
+label: 'Promote until'
+description: 'Last public day, inclusive, Europe/London. Blank means no end restriction.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

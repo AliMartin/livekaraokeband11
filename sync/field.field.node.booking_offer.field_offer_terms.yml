@@ -1,0 +1,22 @@
+uuid: 0ad454de-a288-4166-aec4-ff5c89fd611e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_terms
+    - node.type.booking_offer
+  module:
+    - text
+id: node.booking_offer.field_offer_terms
+field_name: field_offer_terms
+entity_type: node
+bundle: booking_offer
+label: 'Full terms'
+description: 'Approved complete terms; material restrictions must also appear in key eligibility.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

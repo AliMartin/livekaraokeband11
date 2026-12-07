@@ -1,0 +1,21 @@
+uuid: 7eb56728-2382-43f6-8f2c-257a21ae51ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_event_from
+    - node.type.booking_offer
+  module:
+    - datetime
+id: node.booking_offer.field_offer_event_from
+field_name: field_offer_event_from
+entity_type: node
+bundle: booking_offer
+label: 'Eligible events from'
+description: 'Event eligibility only; does not control publication.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

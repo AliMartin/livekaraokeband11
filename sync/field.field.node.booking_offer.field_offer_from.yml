@@ -1,0 +1,21 @@
+uuid: 97ee88d0-361f-4765-8907-e9f59a80f94c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_from
+    - node.type.booking_offer
+  module:
+    - datetime
+id: node.booking_offer.field_offer_from
+field_name: field_offer_from
+entity_type: node
+bundle: booking_offer
+label: 'Promote from'
+description: 'First public day, inclusive, Europe/London. Blank means no start restriction.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

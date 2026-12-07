@@ -1,0 +1,28 @@
+uuid: 949f1145-76a2-47c3-b107-231ebdedc4c7
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:c4a8c28b-e582-455f-934d-3edec90b7b1c'
+  module:
+    - block_content
+    - system
+  theme:
+    - lkb11
+id: lkb11_blackfriday
+theme: lkb11
+region: home_content
+weight: -18
+provider: null
+plugin: 'block_content:c4a8c28b-e582-455f-934d-3edec90b7b1c'
+settings:
+  id: 'block_content:c4a8c28b-e582-455f-934d-3edec90b7b1c'
+  label: 'Black Friday'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

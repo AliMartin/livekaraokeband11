@@ -1,0 +1,147 @@
+uuid: 44df4f1d-b317-43dc-9882-283d426279b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.offer_teaser
+    - field.field.node.booking_offer.body
+    - field.field.node.booking_offer.field_offer_benefit
+    - field.field.node.booking_offer.field_offer_combination
+    - field.field.node.booking_offer.field_offer_eligibility
+    - field.field.node.booking_offer.field_offer_event_from
+    - field.field.node.booking_offer.field_offer_event_until
+    - field.field.node.booking_offer.field_offer_example
+    - field.field.node.booking_offer.field_offer_from
+    - field.field.node.booking_offer.field_offer_priority
+    - field.field.node.booking_offer.field_offer_teaser
+    - field.field.node.booking_offer.field_offer_terms
+    - field.field.node.booking_offer.field_offer_until
+    - node.type.booking_offer
+  module:
+    - datetime
+    - field_layout
+    - layout_discovery
+    - manage_display
+    - text
+third_party_settings:
+  field_layout:
+    id: layout_onecol
+    settings:
+      label: ''
+id: node.booking_offer.offer_teaser
+targetEntityType: node
+bundle: booking_offer
+mode: offer_teaser
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 103
+    region: content
+  field_offer_benefit:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_offer_combination:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 109
+    region: content
+  field_offer_eligibility:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  field_offer_event_from:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 106
+    region: content
+  field_offer_event_until:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 107
+    region: content
+  field_offer_example:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 111
+    region: content
+  field_offer_from:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 104
+    region: content
+  field_offer_priority:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 112
+    region: content
+  field_offer_teaser:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  field_offer_terms:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
+    region: content
+  field_offer_until:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 105
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+  title:
+    type: title
+    label: hidden
+    settings:
+      link_to_entity: true
+      link_rel: canonical
+      tag: h2
+    third_party_settings: {  }
+    weight: -49
+    region: content
+hidden:
+  created: true
+  uid: true

@@ -1,0 +1,19 @@
+uuid: 0ca1d173-b8e2-4f86-ab8f-dc2d3f30e804
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_offer_eligibility
+field_name: field_offer_eligibility
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

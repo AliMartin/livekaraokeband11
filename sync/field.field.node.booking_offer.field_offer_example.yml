@@ -1,0 +1,22 @@
+uuid: 1aff817a-5889-4107-ab25-931541c9b560
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_example
+    - node.type.booking_offer
+  module:
+    - text
+id: node.booking_offer.field_offer_example
+field_name: field_offer_example
+entity_type: node
+bundle: booking_offer
+label: 'Worked example'
+description: 'Optional approved example, including excluded costs.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

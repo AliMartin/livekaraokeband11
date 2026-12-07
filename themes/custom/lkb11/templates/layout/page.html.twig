@@ -85,6 +85,10 @@ set footer_classes = ' ' ~
 </header>
 
 
+{% if page.video_wallpaper %}
+  {{ page.video_wallpaper }}
+{% endif %}
+
 <main role="main">
   <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
 

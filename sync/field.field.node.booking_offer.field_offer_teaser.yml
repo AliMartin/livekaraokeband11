@@ -1,0 +1,19 @@
+uuid: 56abb1fe-3cd5-4ec6-866a-6844b27098b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_teaser
+    - node.type.booking_offer
+id: node.booking_offer.field_offer_teaser
+field_name: field_offer_teaser
+entity_type: node
+bundle: booking_offer
+label: 'Teaser description'
+description: 'Short homepage introduction.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

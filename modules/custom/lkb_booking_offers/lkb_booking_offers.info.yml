@@ -1,0 +1,12 @@
+name: LKB Booking offers
+type: module
+description: Editorial booking offers with shared publication windows and listings.
+core_version_requirement: ^11
+package: LKB
+dependencies:
+  - drupal:block
+  - drupal:menu_link_content
+  - drupal:node
+  - drupal:views
+  - drupal:datetime
+  - drupal:text

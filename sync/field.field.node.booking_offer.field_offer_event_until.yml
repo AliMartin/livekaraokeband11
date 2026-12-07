@@ -1,0 +1,21 @@
+uuid: 94bda5b8-4505-4fc4-a785-ce5d94cc555b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_event_until
+    - node.type.booking_offer
+  module:
+    - datetime
+id: node.booking_offer.field_offer_event_until
+field_name: field_offer_event_until
+entity_type: node
+bundle: booking_offer
+label: 'Eligible events until'
+description: 'Event eligibility only; does not control publication.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

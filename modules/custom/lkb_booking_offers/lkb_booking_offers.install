@@ -1,0 +1,138 @@
+<?php
+
+/**
+ * @file
+ * Installs the editorial model and two displays of one shared View.
+ */
+
+use Drupal\node\Entity\NodeType;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\Core\Entity\Entity\EntityViewMode;
+use Drupal\views\Entity\View;
+use Drupal\block\Entity\Block;
+use Drupal\menu_link_content\Entity\MenuLinkContent;
+
+function lkb_booking_offers_install(): void {
+  NodeType::create([
+    'type' => 'booking_offer', 'name' => 'Booking offer',
+    'description' => 'Approved editorial offers. Publication dates use Europe/London, inclusive. Event eligibility is separate. This does not change quotation pricing.',
+    'new_revision' => TRUE, 'display_submitted' => FALSE,
+  ])->save();
+  $definitions = [
+    'field_offer_benefit' => ['Headline benefit', 'string', TRUE, 'Marketing display only, e.g. SAVE 20%.'],
+    'field_offer_teaser' => ['Teaser description', 'string_long', FALSE, 'Short homepage introduction.'],
+    'body' => ['Full description', 'text_long', TRUE, 'Benefit-led description.'],
+    'field_offer_from' => ['Promote from', 'datetime', FALSE, 'First public day, inclusive, Europe/London. Blank means no start restriction.'],
+    'field_offer_until' => ['Promote until', 'datetime', FALSE, 'Last public day, inclusive, Europe/London. Blank means no end restriction.'],
+    'field_offer_event_from' => ['Eligible events from', 'datetime', FALSE, 'Event eligibility only; does not control publication.'],
+    'field_offer_event_until' => ['Eligible events until', 'datetime', FALSE, 'Event eligibility only; does not control publication.'],
+    'field_offer_eligibility' => ['Key eligibility and exclusions', 'string_long', TRUE, 'Include event dates, weekdays, timings, eligible packages, new-booking definition and material exclusions. Always visible on both listings.'],
+    'field_offer_combination' => ['Combination policy', 'string_long', TRUE, 'State whether and how this combines with other offers. Always visible.'],
+    'field_offer_terms' => ['Full terms', 'text_long', TRUE, 'Approved complete terms; material restrictions must also appear in key eligibility.'],
+    'field_offer_example' => ['Worked example', 'text_long', FALSE, 'Optional approved example, including excluded costs.'],
+    'field_offer_priority' => ['Display priority', 'integer', FALSE, 'Lower numbers appear first.'],
+  ];
+  $form = EntityFormDisplay::create(['targetEntityType' => 'node', 'bundle' => 'booking_offer', 'mode' => 'default', 'status' => TRUE]);
+  $form->setComponent('title', ['type' => 'string_textfield', 'weight' => -10]);
+  foreach ($definitions as $name => [$label, $type, $required, $description]) {
+    if (!FieldStorageConfig::loadByName('node', $name)) {
+      FieldStorageConfig::create([
+        'entity_type' => 'node', 'field_name' => $name, 'type' => $type,
+        'settings' => $type === 'datetime' ? ['datetime_type' => 'date'] : [],
+      ])->save();
+    }
+    FieldConfig::create([
+      'entity_type' => 'node', 'bundle' => 'booking_offer', 'field_name' => $name,
+      'label' => $label, 'required' => $required, 'description' => $description,
+      'default_value' => $type === 'integer' ? [['value' => 0]] : [],
+    ])->save();
+    $widget = match ($type) {
+      'string' => 'string_textfield', 'string_long' => 'string_textarea',
+      'text_long' => 'text_textarea', 'datetime' => 'datetime_default', 'integer' => 'number',
+    };
+    $form->setComponent($name, ['type' => $widget, 'weight' => count($form->getComponents())]);
+  }
+  // New offers are drafts until explicitly published by an editor.
+  \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'booking_offer')['status']
+    ->getConfig('booking_offer')->setDefaultValue(FALSE)->save();
+  $form->setComponent('status', ['type' => 'boolean_checkbox', 'weight' => 30]);
+  $form->save();
+  EntityViewMode::create(['id' => 'node.offer_teaser', 'targetEntityType' => 'node', 'label' => 'Offer teaser', 'status' => TRUE])->save();
+  foreach (['default', 'offer_teaser'] as $mode) {
+    $display = EntityViewDisplay::create(['targetEntityType' => 'node', 'bundle' => 'booking_offer', 'mode' => $mode, 'status' => TRUE]);
+    foreach ($definitions as $name => [$label, $type]) {
+      $display->setComponent($name, ['label' => 'hidden', 'type' => match ($type) {
+        'text_long' => 'text_default', 'datetime' => 'datetime_default', 'integer' => 'number_integer', default => 'basic_string',
+      }]);
+    }
+    $display->save();
+  }
+  $area = static fn(string $text, bool $empty = TRUE): array => [
+    'id' => 'area_text_custom', 'table' => 'views', 'field' => 'area_text_custom',
+    'plugin_id' => 'text_custom', 'empty' => $empty, 'content' => $text, 'tokenize' => FALSE,
+  ];
+  $base = [
+    'title' => 'More reasons to celebrate',
+    'access' => ['type' => 'perm', 'options' => ['perm' => 'access content']],
+    'cache' => ['type' => 'none'],
+    'query' => ['type' => 'views_query'],
+    'pager' => ['type' => 'none', 'options' => ['offset' => 0]],
+    'style' => ['type' => 'default'],
+    'row' => ['type' => 'entity:node', 'options' => ['view_mode' => 'default']],
+    'filters' => [
+      'status' => ['id' => 'status', 'table' => 'node_field_data', 'field' => 'status', 'plugin_id' => 'boolean', 'entity_type' => 'node', 'entity_field' => 'status', 'value' => '1', 'group' => 1],
+      'type' => ['id' => 'type', 'table' => 'node_field_data', 'field' => 'type', 'plugin_id' => 'bundle', 'entity_type' => 'node', 'entity_field' => 'type', 'value' => ['booking_offer' => 'booking_offer'], 'group' => 1],
+      'lkb_offer_window' => ['id' => 'lkb_offer_window', 'table' => 'node_field_data', 'field' => 'lkb_offer_window', 'plugin_id' => 'lkb_offer_window', 'group' => 1],
+    ],
+    'sorts' => [
+      'priority' => ['id' => 'field_offer_priority_value', 'table' => 'node__field_offer_priority', 'field' => 'field_offer_priority_value', 'plugin_id' => 'standard', 'order' => 'ASC'],
+      'nid' => ['id' => 'nid', 'table' => 'node_field_data', 'field' => 'nid', 'entity_type' => 'node', 'entity_field' => 'nid', 'plugin_id' => 'standard', 'order' => 'ASC'],
+    ],
+    'header' => ['intro' => $area('<h1>More reasons to celebrate</h1><p>Make your entertainment budget go a little further with our seasonal booking offers.</p><p>No codes. No complications. We\'ll automatically include any applicable offers in your personalised quotation.</p>')],
+    'empty' => ['empty' => $area('<p>There are no seasonal offers running at the moment. Get in touch for a personalised quotation.</p>')],
+    'footer' => ['enquiry' => $area('<p>Tell us a little about your plans and we\'ll put together a personalised quotation, including all applicable booking offers.</p><p><a class="btn btn-primary" href="/contact">Make an enquiry</a></p>')],
+  ];
+  View::create([
+    'id' => 'booking_offers', 'label' => 'Booking offers', 'status' => TRUE,
+    'base_table' => 'node_field_data', 'base_field' => 'nid',
+    'display' => [
+      'default' => ['id' => 'default', 'display_title' => 'Default', 'display_plugin' => 'default', 'position' => 0, 'display_options' => $base],
+      'page_1' => ['id' => 'page_1', 'display_title' => 'Offers page', 'display_plugin' => 'page', 'position' => 1, 'display_options' => ['path' => 'offers']],
+      'block_1' => ['id' => 'block_1', 'display_title' => 'Homepage offers', 'display_plugin' => 'block', 'position' => 2, 'display_options' => [
+        'defaults' => ['header' => FALSE, 'footer' => FALSE, 'empty' => FALSE, 'row' => FALSE],
+        'block_hide_empty' => TRUE,
+        'row' => ['type' => 'entity:node', 'options' => ['view_mode' => 'offer_teaser']],
+        'header' => ['intro' => $area('<h2>More reasons to celebrate</h2><p>Make more of your celebration with our seasonal booking offers.</p>', FALSE)],
+        'footer' => ['offers' => $area('<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p><p>All applicable offers are automatically included in your quotation.</p>', FALSE)],
+        'empty' => [],
+      ]],
+    ],
+  ])->save();
+  Block::create([
+    'id' => 'lkb11_booking_offers', 'theme' => 'lkb11', 'region' => 'home_content', 'weight' => -18,
+    'plugin' => 'views_block:booking_offers-block_1',
+    'settings' => ['id' => 'views_block:booking_offers-block_1', 'label' => 'Booking offers', 'label_display' => '0', 'provider' => 'views', 'views_label' => '', 'items_per_page' => 'none'],
+    'visibility' => ['request_path' => ['id' => 'request_path', 'negate' => FALSE, 'pages' => '<front>']],
+  ])->save();
+  if ($old = Block::load('lkb11_blackfriday')) {
+    $old->disable()->save();
+  }
+  lkb_booking_offers_install_navigation();
+}
+
+/**
+ * Adds links to the existing desktop and mobile menus, once only.
+ */
+function lkb_booking_offers_install_navigation(): void {
+  foreach (['main', 'menu-mmenu'] as $menu) {
+    if (\Drupal::entityTypeManager()->getStorage('menu')->load($menu)) {
+      $existing = \Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => $menu, 'link.uri' => 'internal:/offers']);
+      if (!$existing) {
+        MenuLinkContent::create(['title' => 'Booking offers', 'menu_name' => $menu, 'link' => ['uri' => 'internal:/offers'], 'weight' => 10])->save();
+      }
+    }
+  }
+}

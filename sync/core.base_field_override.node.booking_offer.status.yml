@@ -1,0 +1,22 @@
+uuid: 9b2361da-3298-42eb-a6d3-f895a33aaf59
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.booking_offer
+id: node.booking_offer.status
+field_name: status
+entity_type: node
+bundle: booking_offer
+label: Published
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

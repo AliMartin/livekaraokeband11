@@ -1,0 +1,29 @@
+uuid: 19f88611-1a6e-4d6f-9b0f-0a5e522d619d
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.booking_offers
+  module:
+    - system
+    - views
+  theme:
+    - lkb11
+id: lkb11_booking_offers
+theme: lkb11
+region: home_content
+weight: -18
+provider: null
+plugin: 'views_block:booking_offers-block_1'
+settings:
+  id: 'views_block:booking_offers-block_1'
+  label: 'Booking offers'
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,178 @@
+uuid: 16dc6042-6a72-4812-929c-05840b4b55c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.offer_teaser
+    - node.type.booking_offer
+  module:
+    - lkb_booking_offers
+    - node
+    - user
+id: booking_offers
+label: 'Booking offers'
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'More reasons to celebrate'
+      pager:
+        type: none
+        options:
+          offset: 0
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: none
+      empty:
+        empty:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<p>There are no seasonal offers running at the moment. Get in touch for a personalised quotation.</p>'
+          tokenize: false
+      sorts:
+        priority:
+          id: field_offer_priority_value
+          table: node__field_offer_priority
+          field: field_offer_priority_value
+          plugin_id: standard
+          order: ASC
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          entity_type: node
+          entity_field: nid
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            booking_offer: booking_offer
+          group: 1
+        lkb_offer_window:
+          id: lkb_offer_window
+          table: node_field_data
+          field: lkb_offer_window
+          plugin_id: lkb_offer_window
+          group: 1
+      style:
+        type: default
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: default
+      query:
+        type: views_query
+      header:
+        intro:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<p class="booking-offers__eyebrow">Exceptional entertainment. Exceptional value.</p><h1>More reasons to celebrate.</h1><p>Make your entertainment budget go a little further with our seasonal booking offers.</p><p><strong>No codes. No complications.</strong><br>Applicable offers are automatically included in your personalised quotation.</p>'
+          tokenize: false
+      footer:
+        enquiry:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<h2>Let’s plan your event.</h2><p>Tell us about your plans for a personalised quotation, including all applicable booking offers.</p><p><a class="btn btn-primary" href="/contact">Make an enquiry →</a></p><p>No obligation. No promotional codes required.</p>'
+          tokenize: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  block_1:
+    id: block_1
+    display_title: 'Homepage offers'
+    display_plugin: block
+    position: 2
+    display_options:
+      empty: {  }
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: offer_teaser
+      defaults:
+        empty: false
+        row: false
+        header: false
+        footer: false
+      header:
+        intro:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: false
+          content: '<h2>More reasons to <em>celebrate</em></h2><p>Make your entertainment budget go a little further with our seasonal booking offers.</p>'
+          tokenize: false
+      footer:
+        offers:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: false
+          content: '<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p><p>All applicable offers are automatically included in your quotation.</p>'
+          tokenize: false
+      display_extenders: {  }
+      block_hide_empty: true
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  page_1:
+    id: page_1
+    display_title: 'Offers page'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: offers
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

@@ -1,0 +1,25 @@
+uuid: 989b18ff-1a57-4146-93f3-644eb13450be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_offer_priority
+    - node.type.booking_offer
+id: node.booking_offer.field_offer_priority
+field_name: field_offer_priority
+entity_type: node
+bundle: booking_offer
+label: 'Display priority'
+description: 'Lower numbers appear first.'
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
