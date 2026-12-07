@@ -49,7 +49,7 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
 .view-booking-offers .view-footer .btn { padding: 14px 30px; font-weight: 800; text-transform: uppercase; margin: 8px 0; }
 .view-booking-offers .view-footer > p:last-child { font-size: .9rem; }
 .path-offers .view-booking-offers { margin: 0; padding: 0; background: transparent; border: 0; backdrop-filter: none; box-shadow: none; }
-.path-offers .view-booking-offers .view-footer { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.3); }
+.path-offers .view-booking-offers .view-footer { margin-top: 32px; padding-top: 28px; border-top: 0; }
 @media (max-width: 575.98px) {
   .view-booking-offers { padding: 24px 18px; margin-bottom: 40px; }
   .booking-offer__content { padding: 18px; }
@@ -59,6 +59,7 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
 @media (prefers-reduced-motion: reduce) { .path-offers .video-wrapper { display: none; } }
 /* Homepage offer collection: equal tracks, including wrapped and mobile rows. */
 .view-booking-offers.view-display-id-block_1 .view-header h2 {
+  font-weight: 400;
   font-size: clamp(1.45rem, 3vw, 2.7rem);
 }
 .view-booking-offers.view-display-id-block_1 .view-header h2 em { display: inline; }
@@ -81,3 +82,5 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
 }
 .view-booking-offers.view-display-id-block_1 .views-row > .node--type-booking-offer,
 .view-booking-offers.view-display-id-block_1 .node--type-booking-offer > .node__content { flex: 1; }
+
+.view-booking-offers.view-display-id-block_1 .view-footer .btn { padding: 5px 15px; }
