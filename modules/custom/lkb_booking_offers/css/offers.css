@@ -38,10 +38,10 @@
 .booking-offer--full .booking-offer__eligibility { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); font-weight: 600; }
 /* Override the theme's centred formatted-body paragraphs on full offer cards. */
 .booking-offer--full .booking-offer__description { text-align: left; }
-main .booking-offer--full .booking-offer__description .field--name-body > p:first-of-type {
+main > .container .region-content .booking-offer--full .booking-offer__description .field--name-body > p:first-of-type {
   text-align: left;
 }
-main .booking-offer--full .booking-offer__description .field--name-body > p:last-of-type {
+main > .container .region-content .booking-offer--full .booking-offer__description .field--name-body > p:last-of-type {
   margin-bottom: 15px;
 }
 .booking-offer__terms { margin-top: 16px; font-size: .85rem; line-height: 1.6; }
