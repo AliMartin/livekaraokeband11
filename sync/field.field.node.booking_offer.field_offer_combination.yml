@@ -11,7 +11,7 @@ entity_type: node
 bundle: booking_offer
 label: 'Combination policy'
 description: 'State whether and how this combines with other offers. Always visible.'
-required: true
+required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''

@@ -7,9 +7,9 @@ not calculate discounts or change Bandwise quotations.
 
 Create a **Booking offer** at `/node/add/booking_offer`. New entries are drafts.
 Before publishing, obtain approval for the benefit, eligible events/packages,
-exclusions and combination policy. The required key eligibility and combination
-fields appear on both listings; full terms use native expandable details on the
-offers page. Put all material restrictions in key eligibility, not only terms.
+exclusions and combination policy. Key eligibility appears on both listings. The single Offer terms field includes
+combination policy and conditions and stays visible on full offer cards. Put
+material restrictions in key eligibility too.
 
 Promote from/until are inclusive calendar dates in **Europe/London**. Blank
 boundaries are open ended. Event date fields are editorial reference values and
@@ -83,8 +83,7 @@ metadata, anonymous HTTP expiry without cache rebuild and both empty states.
 
 Responsive CSS uses wrapping intrinsic grid columns with no fixed card heights.
 Desktop/mobile visual QA remains outstanding because the browser preview service
-was unavailable during implementation. Also verify native terms keyboard focus
-and reduced-motion appearance in a browser before production deployment.
+was unavailable during implementation. Also verify reduced-motion appearance in a browser before production deployment.
 
 ## Local concept review
 
@@ -103,3 +102,7 @@ eligibility is January–February 2027, Monday–Wednesday, with the winter disc
 The local review copy omits editorial review notes and price examples. Existing
 LKB concert photographs provide the full-card imagery; homepage teasers retain
 short eligibility summaries and the shared offers CTA.
+
+Existing installations should run `drush updatedb` before configuration import.
+Update 10001 moves combination policies into Offer terms and hides the legacy
+field from the editor form, preserving existing revisions.

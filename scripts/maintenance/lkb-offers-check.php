@@ -71,7 +71,7 @@ try {
   $view = Views::getView('booking_offers');
   $render = $view->buildRenderable('page_1');
   $html = (string) \Drupal::service('renderer')->renderInIsolation($render);
-  $check(str_contains($html, '<summary>Offer details and terms</summary>'), 'accessible full terms');
+  $check(str_contains($html, 'Temporary test terms.') && !str_contains($html, '<details'), 'full terms visible without expanding');
   $check(str_contains($html, 'Test events only.'), 'material eligibility visible');
   $check(!str_contains($html, 'LKB TEST future'), 'future content absent from rendered page');
   $check(!str_contains($html, 'field--name-field-offer-from'), 'publication metadata hidden');

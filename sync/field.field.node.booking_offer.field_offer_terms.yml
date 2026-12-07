@@ -11,8 +11,8 @@ id: node.booking_offer.field_offer_terms
 field_name: field_offer_terms
 entity_type: node
 bundle: booking_offer
-label: 'Full terms'
-description: 'Approved complete terms; material restrictions must also appear in key eligibility.'
+label: 'Offer terms'
+description: 'Include combination policy and all offer conditions. Always visible on full offer cards.'
 required: true
 translatable: true
 default_value: {  }

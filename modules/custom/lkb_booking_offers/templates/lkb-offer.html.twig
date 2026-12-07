@@ -4,11 +4,11 @@
     {% if offer.dates %}<p class="booking-offer__dates">{{ offer.dates }}</p>{% endif %}
     {% if teaser %}<h3>{{ offer.title }}</h3>{% else %}<h2>{{ offer.title }}</h2>{% endif %}
     <div class="booking-offer__benefit">{{ offer.fields.field_offer_benefit }}</div>
-    {% if not teaser %}{{ offer.fields.body }}{% endif %}
+    {% if not teaser %}<div class="booking-offer__description">{{ offer.fields.body }}</div>{% endif %}
     <div class="booking-offer__eligibility">{{ offer.fields.field_offer_eligibility }}</div>
     {% if not teaser %}
-      <div class="booking-offer__combination">{{ offer.fields.field_offer_combination }}</div>
-      <details><summary>Offer details and terms</summary>{{ offer.fields.field_offer_terms }}{{ offer.fields.field_offer_example }}</details>
+      <div class="booking-offer__terms">{{ offer.fields.field_offer_terms }}</div>
+      {{ offer.fields.field_offer_example }}
     {% endif %}
   </div>
 </article>

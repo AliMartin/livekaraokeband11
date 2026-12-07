@@ -36,11 +36,11 @@
 .booking-offer--full .booking-offer__content { font-size: .95rem; line-height: 1.5; }
 .booking-offer__eligibility { margin: 12px 0 0; }
 .booking-offer--full .booking-offer__eligibility { padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); font-weight: 600; }
-.booking-offer__combination { margin-top: 8px; font-size: .85rem; }
-.booking-offer details { margin-top: 16px; border-top: 1px solid rgba(255,255,255,.25); }
-.booking-offer summary { cursor: pointer; font-weight: 700; padding: 12px 0; color: var(--bs-primary); }
-.booking-offer summary:focus-visible { outline: 3px solid var(--bs-primary); outline-offset: 4px; }
-.booking-offer details .field { margin: 12px 0; }
+/* Override the theme's centred formatted-body paragraphs on full offer cards. */
+.booking-offer--full .booking-offer__description,
+.booking-offer--full .booking-offer__description p { text-align: left; }
+.booking-offer__terms { margin-top: 16px; font-size: .85rem; line-height: 1.6; }
+.booking-offer__terms p { text-align: left; margin-bottom: 8px; }
 .view-booking-offers .view-footer .btn { padding: 14px 30px; font-weight: 800; text-transform: uppercase; margin: 8px 0; }
 .view-booking-offers .view-footer > p:last-child { font-size: .9rem; }
 .path-offers .view-booking-offers { margin: 0; padding: 0; background: transparent; border: 0; backdrop-filter: none; box-shadow: none; }

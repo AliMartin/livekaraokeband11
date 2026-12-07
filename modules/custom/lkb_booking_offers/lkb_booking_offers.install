@@ -30,8 +30,8 @@ function lkb_booking_offers_install(): void {
     'field_offer_event_from' => ['Eligible events from', 'datetime', FALSE, 'Event eligibility only; does not control publication.'],
     'field_offer_event_until' => ['Eligible events until', 'datetime', FALSE, 'Event eligibility only; does not control publication.'],
     'field_offer_eligibility' => ['Key eligibility and exclusions', 'string_long', TRUE, 'Include event dates, weekdays, timings, eligible packages, new-booking definition and material exclusions. Always visible on both listings.'],
-    'field_offer_combination' => ['Combination policy', 'string_long', TRUE, 'State whether and how this combines with other offers. Always visible.'],
-    'field_offer_terms' => ['Full terms', 'text_long', TRUE, 'Approved complete terms; material restrictions must also appear in key eligibility.'],
+    'field_offer_combination' => ['Legacy combination policy', 'string_long', FALSE, 'Retained for migration. Use Offer terms instead.'],
+    'field_offer_terms' => ['Offer terms', 'text_long', TRUE, 'Include combination policy and all offer conditions. Always visible on full offer cards.'],
     'field_offer_example' => ['Worked example', 'text_long', FALSE, 'Optional approved example, including excluded costs.'],
     'field_offer_priority' => ['Display priority', 'integer', FALSE, 'Lower numbers appear first.'],
   ];
@@ -59,6 +59,7 @@ function lkb_booking_offers_install(): void {
   \Drupal::service('entity_field.manager')->getFieldDefinitions('node', 'booking_offer')['status']
     ->getConfig('booking_offer')->setDefaultValue(FALSE)->save();
   $form->setComponent('status', ['type' => 'boolean_checkbox', 'weight' => 30]);
+  $form->removeComponent('field_offer_combination');
   $form->save();
   EntityViewMode::create(['id' => 'node.offer_teaser', 'targetEntityType' => 'node', 'label' => 'Offer teaser', 'status' => TRUE])->save();
   foreach (['default', 'offer_teaser'] as $mode) {
@@ -135,4 +136,38 @@ function lkb_booking_offers_install_navigation(): void {
       }
     }
   }
+}
+
+/**
+ * Consolidates combination policies into the always-visible terms field.
+ */
+function lkb_booking_offers_update_10001(): string {
+  $field = FieldConfig::loadByName('node', 'booking_offer', 'field_offer_combination');
+  if ($field) {
+    $field->setRequired(FALSE)->save();
+  }
+  $terms_field = FieldConfig::loadByName('node', 'booking_offer', 'field_offer_terms');
+  $terms_field->setLabel('Offer terms')->setDescription('Include combination policy and all offer conditions. Always visible on full offer cards.')->save();
+  $form = EntityFormDisplay::load('node.booking_offer.default');
+  $form->removeComponent('field_offer_combination')->save();
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'booking_offer')->execute();
+  foreach ($storage->loadMultiple($ids) as $node) {
+    foreach ($node->getTranslationLanguages() as $language) {
+      $translation = $node->getTranslation($language->getId());
+      $policy = $translation->get('field_offer_combination')->value;
+      if ($policy) {
+        $terms = $translation->get('field_offer_terms')->first();
+        $translation->set('field_offer_terms', [
+          'value' => '<p>' . \Drupal\Component\Utility\Html::escape($policy) . '</p>' . ($terms?->value ?? ''),
+          'format' => $terms?->format ?? 'basic_html',
+        ]);
+        $translation->set('field_offer_combination', NULL);
+      }
+    }
+    $node->setNewRevision(TRUE);
+    $node->revision_log = 'Consolidate combination policy into visible offer terms.';
+    $node->save();
+  }
+  return 'Combination policies merged into Offer terms; legacy form field hidden.';
 }

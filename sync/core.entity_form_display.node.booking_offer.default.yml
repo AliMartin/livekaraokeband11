@@ -17,9 +17,11 @@ dependencies:
     - field.field.node.booking_offer.field_offer_until
     - node.type.booking_offer
   module:
+    - datetime
     - field_layout
     - layout_discovery
     - path
+    - text
 third_party_settings:
   field_layout:
     id: layout_onecol
@@ -45,12 +47,6 @@ content:
   field_offer_benefit:
     type: string_textfield
     weight: 8
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  field_offer_combination:
-    type: string_textarea
-    weight: 16
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -145,6 +141,7 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
+  field_offer_combination: true
   promote: true
   publish_on: true
   sticky: true

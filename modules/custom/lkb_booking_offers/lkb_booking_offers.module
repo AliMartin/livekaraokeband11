@@ -29,7 +29,7 @@ function lkb_booking_offers_node_view_alter(array &$build, NodeInterface $node, 
   }
   $teaser = $display->getMode() === 'offer_teaser';
   $fields = [];
-  foreach (['field_offer_benefit', 'field_offer_teaser', 'body', 'field_offer_eligibility', 'field_offer_combination', 'field_offer_terms', 'field_offer_example'] as $name) {
+  foreach (['field_offer_benefit', 'field_offer_teaser', 'body', 'field_offer_eligibility', 'field_offer_terms', 'field_offer_example'] as $name) {
     $fields[$name] = $node->get($name)->view(['label' => 'hidden']);
     unset($build[$name]);
   }

@@ -24,8 +24,8 @@ try {
     foreach ([
       'field_offer_benefit' => $benefit, 'field_offer_teaser' => $description,
       'body' => ['value' => '<p>' . $description . '</p>', 'format' => 'basic_html'],
-      'field_offer_eligibility' => $eligibility, 'field_offer_combination' => $combination,
-      'field_offer_terms' => ['value' => $full_terms, 'format' => 'basic_html'],
+      'field_offer_eligibility' => $eligibility, 'field_offer_combination' => NULL,
+      'field_offer_terms' => ['value' => '<p>' . \Drupal\Component\Utility\Html::escape($combination) . '</p>' . $full_terms, 'format' => 'basic_html'],
       'field_offer_event_from' => $from ?: NULL, 'field_offer_event_until' => $until ?: NULL,
       'field_offer_example' => NULL, 'field_offer_priority' => $priority,
     ] as $field => $value) {
