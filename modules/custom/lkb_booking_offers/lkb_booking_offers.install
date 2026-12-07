@@ -132,7 +132,7 @@ function lkb_booking_offers_install_navigation(): void {
     if (\Drupal::entityTypeManager()->getStorage('menu')->load($menu)) {
       $existing = \Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => $menu, 'link.uri' => 'internal:/offers']);
       if (!$existing) {
-        MenuLinkContent::create(['title' => 'Booking offers', 'menu_name' => $menu, 'link' => ['uri' => 'internal:/offers'], 'weight' => 10])->save();
+        MenuLinkContent::create(['title' => 'Offers', 'menu_name' => $menu, 'link' => ['uri' => 'internal:/offers'], 'weight' => 10])->save();
       }
     }
   }
@@ -170,4 +170,19 @@ function lkb_booking_offers_update_10001(): string {
     $node->save();
   }
   return 'Combination policies merged into Offer terms; legacy form field hidden.';
+}
+
+/**
+ * Renames existing offers navigation links without changing their placement.
+ */
+function lkb_booking_offers_update_10002(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  foreach (['main', 'menu-mmenu'] as $menu) {
+    foreach ($storage->loadByProperties(['menu_name' => $menu, 'link.uri' => 'internal:/offers']) as $link) {
+      if ($link->label() === 'Booking offers') {
+        $link->set('title', 'Offers')->save();
+      }
+    }
+  }
+  return 'Renamed Booking offers menu links to Offers.';
 }
