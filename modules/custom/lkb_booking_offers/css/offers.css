@@ -57,3 +57,27 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
   .booking-offer__photo { min-height: 140px; background-position: center 35%; }
 }
 @media (prefers-reduced-motion: reduce) { .path-offers .video-wrapper { display: none; } }
+/* Homepage offer collection: equal tracks, including wrapped and mobile rows. */
+.view-booking-offers.view-display-id-block_1 .view-header h2 {
+  font-size: clamp(1.45rem, 3vw, 2.7rem);
+}
+.view-booking-offers.view-display-id-block_1 .view-header h2 em { display: inline; }
+.view-booking-offers.view-display-id-block_1 .view-header > p {
+  max-width: none;
+  font-size: clamp(.8rem, 1.35vw, 1rem);
+}
+.view-booking-offers.view-display-id-block_1 .view-content { grid-auto-rows: 1fr; }
+.view-booking-offers.view-display-id-block_1 .views-row,
+.view-booking-offers.view-display-id-block_1 .node--type-booking-offer,
+.view-booking-offers.view-display-id-block_1 .node--type-booking-offer > .node__content { display: flex; flex-direction: column; }
+.booking-offer--teaser { flex: 1; height: auto; container-type: inline-size; }
+.booking-offer--teaser .booking-offer__content { display: flex; flex-direction: column; height: 100%; padding: 22px 18px; }
+.booking-offer--teaser .booking-offer__benefit { font-size: clamp(1.6rem, 18cqi, 3rem); margin: 12px 0; }
+.booking-offer--teaser .booking-offer__benefit-line { display: block; white-space: nowrap; }
+.booking-offer--teaser .booking-offer__eligibility { flex: 1; }
+@media (min-width: 768px) {
+  .view-booking-offers.view-display-id-block_1 .view-header h2,
+  .view-booking-offers.view-display-id-block_1 .view-header > p { white-space: nowrap; }
+}
+.view-booking-offers.view-display-id-block_1 .views-row > .node--type-booking-offer,
+.view-booking-offers.view-display-id-block_1 .node--type-booking-offer > .node__content { flex: 1; }

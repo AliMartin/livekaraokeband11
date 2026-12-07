@@ -106,3 +106,11 @@ short eligibility summaries and the shared offers CTA.
 Existing installations should run `drush updatedb` before configuration import.
 Update 10001 moves combination policies into Offer terms and hides the legacy
 field from the editor form, preserving existing revisions.
+
+Homepage cards use explicit two-line marketing benefits (`SAVE` / `10%`,
+`DJ FOR` / `£100`). This display-only split never determines pricing. A Drupal
+behaviour equalizes date, title, benefit and eligibility areas across the current
+collection after fonts load and whenever the grid width changes. Equal grid rows
+and stretching wrappers keep cards equal across wrapped/mobile rows without
+clipping long terms. The heading and introduction stay on one line on wider
+screens and wrap on narrow phones. The homepage footer contains only the CTA.

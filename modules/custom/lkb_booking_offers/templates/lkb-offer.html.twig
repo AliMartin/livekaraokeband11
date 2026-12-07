@@ -3,7 +3,7 @@
   <div class="booking-offer__content">
     {% if offer.dates %}<p class="booking-offer__dates">{{ offer.dates }}</p>{% endif %}
     {% if teaser %}<h3>{{ offer.title }}</h3>{% else %}<h2>{{ offer.title }}</h2>{% endif %}
-    <div class="booking-offer__benefit">{{ offer.fields.field_offer_benefit }}</div>
+    <div class="booking-offer__benefit">{% if teaser %}{% for line in offer.benefit_lines %}<span class="booking-offer__benefit-line">{{ line }}</span>{% endfor %}{% else %}{{ offer.fields.field_offer_benefit }}{% endif %}</div>
     {% if not teaser %}<div class="booking-offer__description">{{ offer.fields.body }}</div>{% endif %}
     <div class="booking-offer__eligibility">{{ offer.fields.field_offer_eligibility }}</div>
     {% if not teaser %}

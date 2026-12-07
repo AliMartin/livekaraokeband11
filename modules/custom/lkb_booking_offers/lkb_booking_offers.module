@@ -42,7 +42,7 @@ function lkb_booking_offers_node_view_alter(array &$build, NodeInterface $node, 
   unset($build['links']);
   $build['offer'] = [
     '#theme' => 'lkb_offer',
-    '#offer' => ['title' => $node->label(), 'fields' => $fields, 'dates' => lkb_booking_offers_event_dates($node)],
+    '#offer' => ['title' => $node->label(), 'fields' => $fields, 'dates' => lkb_booking_offers_event_dates($node), 'benefit_lines' => lkb_booking_offers_benefit_lines($node->get('field_offer_benefit')->value)],
     '#teaser' => $teaser,
   ];
   $build['#attached']['library'][] = 'lkb_booking_offers/offers';
@@ -126,4 +126,14 @@ function lkb_booking_offers_event_dates(NodeInterface $node): string {
   }
   $format = static fn(string $date): string => (new \DateTimeImmutable($date))->format('j M Y');
   return ($from ? $format($from) : '') . ($from && $until ? ' – ' : '') . ($until ? $format($until) : '');
+}
+
+/**
+ * Splits marketing display text only; never used for pricing calculations.
+ */
+function lkb_booking_offers_benefit_lines(string $benefit): array {
+  if (preg_match('/^(SAVE|DJ FOR)\s+(.+)$/iu', trim($benefit), $parts)) {
+    return [$parts[1], $parts[2]];
+  }
+  return [$benefit];
 }

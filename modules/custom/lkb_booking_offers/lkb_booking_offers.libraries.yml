@@ -2,3 +2,8 @@ offers:
   css:
     theme:
       css/offers.css: {}
+  js:
+    js/equal-cards.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

@@ -94,21 +94,27 @@ display:
         type: views_query
       header:
         intro:
-          id: area_text_custom
+          id: intro
           table: views
           field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: '<p class="booking-offers__eyebrow">Exceptional entertainment. Exceptional value.</p><h1>More reasons to celebrate.</h1><p>Make your entertainment budget go a little further with our seasonal booking offers.</p><p><strong>No codes. No complications.</strong><br>Applicable offers are automatically included in your personalised quotation.</p>'
+          content: '<p class="booking-offers__eyebrow">Exceptional entertainment. Exceptional value.</p><h1>More reasons to celebrate</h1><p>Make your entertainment budget go a little further with our seasonal booking offers.</p><p><strong>No codes. No complications.</strong><br>Applicable offers are automatically included in your quotation.</p>'
           tokenize: false
       footer:
         enquiry:
-          id: area_text_custom
+          id: enquiry
           table: views
           field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
           plugin_id: text_custom
           empty: true
-          content: '<h2>Let’s plan your event.</h2><p>Tell us about your plans for a personalised quotation, including all applicable booking offers.</p><p><a class="btn btn-primary" href="/contact">Make an enquiry →</a></p><p>No obligation. No promotional codes required.</p>'
+          content: '<h2>Let’s plan your event</h2><p>Tell us your plans and we’ll quote with all applicable offers included.</p><p><a class="btn btn-primary" href="/contact">Make an enquiry →</a></p><!--<p>No obligation. No promotional codes required.</p>-->'
           tokenize: false
       display_extenders: {  }
     cache_metadata:
@@ -150,7 +156,7 @@ display:
           field: area_text_custom
           plugin_id: text_custom
           empty: false
-          content: '<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p><p>All applicable offers are automatically included in your quotation.</p>'
+          content: '<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p>'
           tokenize: false
       display_extenders: {  }
       block_hide_empty: true

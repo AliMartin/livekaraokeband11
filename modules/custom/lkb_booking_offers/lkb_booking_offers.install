@@ -107,7 +107,7 @@ function lkb_booking_offers_install(): void {
         'block_hide_empty' => TRUE,
         'row' => ['type' => 'entity:node', 'options' => ['view_mode' => 'offer_teaser']],
         'header' => ['intro' => $area('<h2>More reasons to celebrate</h2><p>Make more of your celebration with our seasonal booking offers.</p>', FALSE)],
-        'footer' => ['offers' => $area('<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p><p>All applicable offers are automatically included in your quotation.</p>', FALSE)],
+        'footer' => ['offers' => $area('<p><a class="btn btn-primary" href="/offers">Explore our offers</a></p>', FALSE)],
         'empty' => [],
       ]],
     ],
