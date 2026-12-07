@@ -92,3 +92,12 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
     text-wrap: balance;
   }
 }
+/* Offers-page typography and CTA follow the LKB theme. */
+.path-offers .view-booking-offers .view-header h1 { font-weight: 400; }
+.path-offers .view-booking-offers .view-header > p > strong {
+  color: var(--bs-primary);
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 400;
+}
+.path-offers .view-booking-offers .view-footer .btn { padding: 5px 15px; }
