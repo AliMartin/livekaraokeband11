@@ -84,3 +84,11 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
 .view-booking-offers.view-display-id-block_1 .node--type-booking-offer > .node__content { flex: 1; }
 
 .view-booking-offers.view-display-id-block_1 .view-footer .btn { padding: 5px 15px; }
+/* Desktop introduction: 25% larger, with balanced lines when wrapping. */
+@media (min-width: 992px) {
+  .view-booking-offers.view-display-id-block_1 .view-header > p {
+    font-size: clamp(1rem, 1.6875vw, 1.25rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
