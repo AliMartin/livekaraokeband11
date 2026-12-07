@@ -81,3 +81,9 @@ main > .container .region-content .booking-offer--full .booking-offer__descripti
 }
 .view-booking-offers.view-display-id-block_1 .views-row > .node--type-booking-offer,
 .view-booking-offers.view-display-id-block_1 .node--type-booking-offer > .node__content { flex: 1; }
+/* Pasted rich text can carry inline black colours. Keep offer copy readable
+   against LKB's dark panels without changing the gold benefits or headings. */
+.booking-offer__description,
+.booking-offer__terms { color: var(--bs-white, #fff); }
+.booking-offer__description [style*="color"],
+.booking-offer__terms [style*="color"] { color: inherit !important; }
