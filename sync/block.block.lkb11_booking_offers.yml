@@ -12,7 +12,7 @@ dependencies:
 id: lkb11_booking_offers
 theme: lkb11
 region: home_content
-weight: -18
+weight: -16
 provider: null
 plugin: 'views_block:booking_offers-block_1'
 settings:

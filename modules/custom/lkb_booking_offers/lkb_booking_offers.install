@@ -113,7 +113,7 @@ function lkb_booking_offers_install(): void {
     ],
   ])->save();
   Block::create([
-    'id' => 'lkb11_booking_offers', 'theme' => 'lkb11', 'region' => 'home_content', 'weight' => -18,
+    'id' => 'lkb11_booking_offers', 'theme' => 'lkb11', 'region' => 'home_content', 'weight' => -16,
     'plugin' => 'views_block:booking_offers-block_1',
     'settings' => ['id' => 'views_block:booking_offers-block_1', 'label' => 'Booking offers', 'label_display' => '0', 'provider' => 'views', 'views_label' => '', 'items_per_page' => 'none'],
     'visibility' => ['request_path' => ['id' => 'request_path', 'negate' => FALSE, 'pages' => '<front>']],
@@ -121,6 +121,7 @@ function lkb_booking_offers_install(): void {
   if ($old = Block::load('lkb11_blackfriday')) {
     $old->disable()->save();
   }
+  lkb_booking_offers_homepage_order();
   lkb_booking_offers_install_navigation();
 }
 
@@ -185,4 +186,27 @@ function lkb_booking_offers_update_10002(): string {
     }
   }
   return 'Renamed Booking offers menu links to Offers.';
+}
+
+/**
+ * Places offers immediately after the introduction and testimonial.
+ */
+function lkb_booking_offers_homepage_order(): void {
+  foreach ([
+    'lkb11_mainpagecontent' => -18,
+    'lkb11_views_block__front_page_reviews_block_1' => -17,
+    'lkb11_booking_offers' => -16,
+  ] as $id => $weight) {
+    if ($block = Block::load($id)) {
+      $block->setWeight($weight)->save();
+    }
+  }
+}
+
+/**
+ * Moves homepage offers below the introduction and testimonial.
+ */
+function lkb_booking_offers_update_10003(): string {
+  lkb_booking_offers_homepage_order();
+  return 'Homepage order: introduction, testimonial, offers.';
 }
